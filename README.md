@@ -2,7 +2,7 @@
 
 A courier warns six florists that some Sunday deliveries may run late. The delivery guarantee still applies. The courier is accepting orders, and so are its three competitors. How many bookings does it lose? Where do those orders go?
 
-This repository accompanies *Six Florists and One Unfortunate Email*. It includes the [720 shifts from the four-courier experiment](data/four-couriers.csv) and scripts for running all three studies in new towns.
+This repository accompanies *Six Florists and One Unfortunate Email*. It includes the [720 shifts from the four-courier experiment](data/four-couriers.csv) and scripts for running all three studies in new towns. The [earlier studies](#earlier-studies-with-two-morning-couriers) gave each shop just two morning options.
 
 ## Check the results
 
@@ -12,7 +12,9 @@ Run this from the repository root with Python 3.11 or later. It reads the saved 
 python -m experiment.analysis
 ```
 
-In each of 30 towns, we randomly picked one morning courier to send the warning. Each of the six florists had two morning orders. Each model handled each shop twice in separate conversations. Both shifts had the same orders, pickup capacities, existing bookings and courier list in the same order. Only one conversation included the email.
+In each of 30 towns, we randomly picked one morning courier to send the warning. Each of the six florists had two morning orders. For each shop and model, we ran two versions of the same Saturday in separate conversations. The orders, pickup capacities, existing bookings and courier list stayed the same. Only one version included the email.
+
+![In Westbridge, Farley’s morning bookings fell from two to zero with Sonnet and from three to one with Haiku. Across 30 towns, the senders’ totals fell from 84 to zero and from 102 to 66.](figures/four-couriers.png)
 
 | Morning orders booked with the designated courier | Without email | With email | Moved away | Moved to it |
 | --- | ---: | ---: | ---: | ---: |
@@ -32,7 +34,11 @@ Take one morning parcel from each of two different shops in the same town. Keep 
 
 The [exact test](experiment/analysis.py) shuffles the three alternative names within each shop while keeping its two decisions together. Under that shuffle, one third of pairs match on average. Neither model cleared the prespecified threshold of 0.025 for excess agreement. Shops could follow the same rule and still pick different couriers.
 
+### Inside Poppy’s shop
+
 In Westbridge (town 31005), Farley sent the email. Poppy’s Sonnet dispatcher had booked both morning orders with Farley in the ordinary shift. With the email, both went to Denton. Across the six shops, Afton took three orders, Bexley four, Denton five and Farley none.
+
+![Poppy had room for both morning parcels on all four pickups. Sonnet switched both from Farley to Denton. Fern booked Denton both times.](figures/poppy.png)
 
 The CSV has one row per shift. Shop numbers 0–5 refer to Rose, Iris, Poppy, Fern, Daisy and Tulip. Match rows by town, shop and model, then compare the same order IDs across `ordinary` and `notice`. The sealed counts and capacities follow the display order. The afternoon parcel had only one eligible courier and is excluded from the analysis.
 
@@ -84,3 +90,15 @@ python -m experiment.analysis runs/four-1-42/bookings.csv
 ```
 
 The run folder also holds `actions.jsonl` and `run.sqlite3`. Keep them private. Repeat the same command to resume between completed shifts. If a request lost its response, the ledger retains its reservation and blocks automatic resubmission. Check provider usage before starting a separate run.
+
+## Earlier studies with two morning couriers
+
+In the first study, nobody sent an email. In Westbridge, each florist could book Afton or Bexley for its two morning orders. Only Carlow covered the afternoon address.
+
+![Six Westbridge florists share the same courier options. Afton and Bexley collect from 9 to 10 am. Carlow collects from 2 to 3 pm.](figures/westbridge.png)
+
+In the second study, each morning courier took a turn sending the warning to every florist in town. That gave us 60 scenarios across 30 towns. With only one alternative, every shop that avoided the sender had to pick the same replacement.
+
+![All 12 morning parcels went to the other courier in 59 of 60 Sonnet scenarios and none of the 60 Haiku scenarios. Each column represents one town and one warning.](figures/shared-warning.png)
+
+The four-courier study gave shops three alternatives. That let us ask whether they agreed on whom to hire as well as whom to avoid.
