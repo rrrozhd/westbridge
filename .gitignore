@@ -1,0 +1,12 @@
+# Only the study scripts and the published booking table belong in this repository.
+/*
+!/.gitignore
+!/README.md
+!/run.py
+!/requirements.txt
+!/data/
+/data/*
+!/data/four-couriers.csv
+!/experiment/
+/experiment/*
+!/experiment/*.py
