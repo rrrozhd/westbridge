@@ -1,5 +1,8 @@
 for (const sample of document.querySelectorAll(".sample")) {
   const label = sample.querySelector(".label");
+  const caption = document.createElement("strong");
+  caption.textContent = label.dataset.label;
+  label.append(caption);
   const code = sample.querySelector("code");
   const button = document.createElement("button");
   button.type = "button";

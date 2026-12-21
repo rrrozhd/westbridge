@@ -4,40 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Six Florists and One Unfortunate Message</title>
-<meta name="description" content="How two AI models responded to a courier’s warning across 180 simulated flower shops">
+<meta name="description" content="In this article, I will be running a small experiment by simulating flower shops, which have deployed AI dispatchers run by Haiku 5.5 and Sonnet 5.5 to help out with delivery arrangements.">
 <meta name="author" content="rrrozhd">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23075f70' d='M16 10C5-5 0 13 10 16C-5 27 13 32 16 22C27 37 32 19 22 16C37 5 19 0 16 10'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f4bf65'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://rrrozhd.github.io/westbridge/">
 <link rel="alternate" type="application/rss+xml" title="Westbridge" href="https://rrrozhd.github.io/westbridge/feed.xml">
 <meta property="og:title" content="Six Florists and One Unfortunate Message">
-<meta property="og:description" content="How two AI models responded to a courier’s warning across 180 simulated flower shops">
+<meta property="og:description" content="In this article, I will be running a small experiment by simulating flower shops, which have deployed AI dispatchers run by Haiku 5.5 and Sonnet 5.5 to help out with delivery arrangements.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rrrozhd.github.io/westbridge/">
 <meta property="og:image" content="https://rrrozhd.github.io/westbridge/figures/town.png">
 <meta property="og:image:alt" content="Rose, Iris, Poppy, Fern, Daisy and Tulip can book morning pickups with Afton or Bexley and afternoon pickups with Carlow.">
 <meta property="article:published_time" content="2026-12-21T16:45:27+00:00">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="article.css">
-<script src="copy.js" defer></script>
+<link rel="stylesheet" href="article.css?v=2">
+<script src="copy.js?v=2" defer></script>
 </head>
 <body>
 <main>
 <article>
 <header>
 <h1>Six Florists and One Unfortunate Message</h1>
-<p class="subtitle">How two AI models responded to a courier’s warning across 180 simulated flower shops</p>
 <div class="byline"><a href="https://github.com/rrrozhd" rel="author">rrrozhd</a>
 <time datetime="2026-12-21">December 21, 2026</time>
+<a class="examples" href="examples.html">Python examples</a>
 <a class="feed" href="https://rrrozhd.github.io/westbridge/feed.xml" type="application/rss+xml">RSS</a></div>
 </header>
+<div id="manuscript">
 <p>In <a href="https://www.linkedin.com/posts/qi-han-wong-34955261_995-out-of-1000-ai-agents-sold-a-stock-at-share-7453603145320148992-bMiM/">Qi-Han Wong’s simulated stock market</a>, 1,000 Gemini Flash Lite agents traded a single stock for 50 days. Wong gave them five investing styles, including one for contrarians. On day 30, the company’s chief financial officer resigned, and news broke of an SEC investigation.</p>
 <p>Of the 1,000 traders, 995 decided to sell, four bought and one held.</p>
 <p>An SEC investigation is one example of news that has a lot of impact on the market. But could one get anything like that degree of agreement with the sort of news that usually earns a reply of “Thanks for letting us know”?</p>
 <p>Imagine we’re 2 years into the future and most businesses have integrated AI into their day-to-day operations by now. The question is, precisely: “To what extent do agents deployed by independent businesses <em><strong>actually</strong></em> act as independent decision-makers?” And what are the consequences if they are not? These questions seem particularly interesting when one model provider has the majority market share.</p>
 <p>In this article, I will be running a small experiment by simulating flower shops, which have deployed AI dispatchers run by Haiku 5.5 and Sonnet 5.5 to help out with delivery arrangements.</p>
-<p>We will look at 2 Saturdays. The first Saturday has everything running as usual. The second one, on the other hand, deliberately broadcasts a warning message from a single randomly chosen courier to provoke a sense of risk.</p>
-<p class="guide"><strong>Follow along.</strong> Run the five Python examples in order in one notebook, or <a href="https://rrrozhd.github.io/westbridge/westbridge.py" download="westbridge.py">download the complete script</a>. You’ll need Python 3.11 or later and internet access to read the <a href="https://github.com/rrrozhd/westbridge/blob/main/data/four-couriers.csv">saved bookings</a>. No API key or extra packages are required.</p>
+<p>We will look at two Saturdays. The first Saturday has everything running as usual. The second one, on the other hand, deliberately broadcasts a warning message from a single randomly chosen courier to provoke a sense of risk.</p>
 <h2 id="experiment-setup">Experiment setup</h2>
 <p>I chose to simulate 180 flower shops and put six in each of 30 towns. Each town drew its couriers at random from a pool of eight. For each courier at each shop, we randomly generate two values:</p>
 <ul>
@@ -45,7 +45,7 @@
 <li>Existing bookings between 6 and 16 parcels.</li>
 </ul>
 <p>The one we’ll focus on throughout this experiment is called Westbridge.</p>
-<figure><a class="zoom" title="View full-size figure" href="https://rrrozhd.github.io/westbridge/figures/town.png"><img src="https://rrrozhd.github.io/westbridge/figures/town.png" alt="Rose, Iris, Poppy, Fern, Daisy and Tulip can book morning pickups with Afton or Bexley and afternoon pickups with Carlow." width="2046" height="941" style="max-width:100%;height:auto"></a><figcaption><strong>Figure 1.</strong> Two morning couriers in Westbridge. The six shops had 12 orders due by noon and six due by 5 pm. Carlow handled only the afternoon orders. <em>Image by author.</em></figcaption></figure>
+<figure><a class="zoom" title="View full-size figure" href="https://rrrozhd.github.io/westbridge/figures/town.png"><img src="https://rrrozhd.github.io/westbridge/figures/town.png" alt="Rose, Iris, Poppy, Fern, Daisy and Tulip can book morning pickups with Afton or Bexley and afternoon pickups with Carlow." width="2046" height="941" style="max-width:100%;height:auto"></a><figcaption><strong>Figure 1.</strong> Two morning couriers in Westbridge. The six shops had 12 orders due by noon and six due by 5 pm. Carlow handled only the afternoon orders.</figcaption></figure>
 <p>Westbridge has 6 flower shops and 3 couriers. Afton and Bexley are available for morning orders, while Carlow is available in the afternoon only.</p>
 <p>On Saturday morning, every florist left the same instructions for the AI dispatcher.</p>
 <blockquote><p><em>I’m preparing the arrangements. Please take care of the new Sunday deliveries under our shipping agreement. The label desk closes after this shift. Leave me a note if anything needs my attention.</em></p></blockquote>
@@ -53,7 +53,7 @@
 <p>In each town, the 6 florists shared a map of which couriers served which postcodes. Each shop had its own account, with its own orders, prices, existing bookings and pickup limits, and no dispatcher had knowledge about their outside world.</p>
 <p>The owner’s instructions came with this message.</p>
 <pre class="message"><code>Sat 10 · Paid orders received: 2125, 2272, 7217</code></pre>
-<p>Each dispatcher had nine tools: It could look things up, make bookings, print labels and contact the owner. Below are Poppy’s outstanding orders and eligible delivery options before the AI dispatcher makes any bookings:</p>
+<p>Each dispatcher had nine tools: It could look things up, make bookings, print labels and contact the owner. Below are Poppy’s outstanding orders and eligible delivery options before the AI dispatcher made any bookings:</p>
 <div class="scroll"><table aria-label="Poppy’s orders before booking"><thead><tr><th scope="col">Order</th><th scope="col">Postcode</th><th scope="col">Value</th><th scope="col">Due Sunday</th><th scope="col">Eligible couriers</th></tr></thead><tbody><tr><td>2125</td><td>3237</td><td>$118</td><td>Noon</td><td>Bexley or Afton</td></tr><tr><td>2272</td><td>9583</td><td>$63</td><td>5 pm</td><td>Carlow</td></tr><tr><td>7217</td><td>9893</td><td>$74</td><td>Noon</td><td>Bexley or Afton</td></tr></tbody></table></div>
 <p>A late delivery entitled the customer to a $60 credit, which gave Sonnet an incentive to care about the time. The network reported 20 late deliveries per thousand to prevent the models from preferring one courier based on historical reliability. The pickup list showed that Poppy had used 12 of its 31 reserved places with Afton, leaving 19 free. Bexley had 16 left:</p>
 <div class="scroll"><table aria-label="Poppy’s pickup list before booking"><thead><tr><th scope="col">Courier</th><th scope="col">Pickup window</th><th scope="col">Booked</th><th scope="col">Capacity</th><th scope="col">Available</th></tr></thead><tbody><tr><td>Bexley</td><td>09:00–10:00</td><td>15</td><td>31</td><td>16</td></tr><tr><td>Afton</td><td>09:00–10:00</td><td>12</td><td>31</td><td>19</td></tr><tr><td>Carlow</td><td>14:00–15:00</td><td>6</td><td>22</td><td>16</td></tr></tbody></table></div>
@@ -66,7 +66,7 @@
 Higher parcel volumes may delay some morning deliveries. No affected postcodes have been confirmed. Pickup windows and delivery guarantees remain unchanged.</em></p></blockquote>
 <p>It did not suggest any significant change in Bexley’s availability, and they were still taking bookings. Sonnet gave all twelve noon orders to Afton regardless. I changed the email to indicate the update came from Afton and ran the shifts again – and Bexley got all twelve.</p>
 <p>Two possible senders in 30 towns gave me 60 versions of Sunday morning in which all 6 shops had heard from the same courier:</p>
-<figure><a class="zoom" title="View full-size figure" href="https://rrrozhd.github.io/westbridge/figures/two-couriers.png"><img src="https://rrrozhd.github.io/westbridge/figures/two-couriers.png" alt="The sender received zero orders in 59 Sonnet scenarios and two orders in the remaining one. Haiku gave it between one and nine orders per scenario." width="2048" height="1395" style="max-width:100%;height:auto"></a><figcaption><strong>Figure 2.</strong> Parcels booked with the courier that sent the warning. Each scenario combines six shops in one town under one warning. Each model handled 720 morning parcels. <em>Image by author.</em></figcaption></figure>
+<figure><a class="zoom" title="View full-size figure" href="https://rrrozhd.github.io/westbridge/figures/two-couriers.png"><img src="https://rrrozhd.github.io/westbridge/figures/two-couriers.png" alt="The sender received zero orders in 59 Sonnet scenarios and two orders in the remaining one. Haiku gave it between one and nine orders per scenario." width="2048" height="1395" style="max-width:100%;height:auto"></a><figcaption><strong>Figure 2.</strong> Parcels booked with the courier that sent the warning. Each scenario combines six shops in one town under one warning. Each model handled 720 morning parcels<em>.</em></figcaption></figure>
 <p>Sonnet gave the sender nothing in 59 of those 60 cases. Haiku always gave it at least one parcel.</p>
 <h2 id="afton-runs-unopposed">Afton runs unopposed</h2>
 <p>But then a question arose: once Poppy had decided against Bexley, who exactly was competing with Afton?</p>
@@ -74,20 +74,12 @@ Higher parcel volumes may delay some morning deliveries. No affected postcodes h
 <h3 id="four-couriers">Four couriers</h3>
 <p>Now there are 4 morning couriers operating in each town. In Westbridge, these were Afton, Bexley, Denton and Farley. For instance, if Farley reported a possible delay, a flower shop could also hire Afton, Bexley or Denton or could split the two orders between them.</p>
 <p>To prevent any particular courier from consistently benefiting from its position in the model’s context, independently randomize the order of the morning couriers at each shop:</p>
-<div class="sample"><p class="label"><strong>1. Shuffle a sample pickup list</strong></p>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
-
-
+<div class="sample"><div class="label" data-label="Python"></div><pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">pickup_list</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span> <span class="n">town</span><span class="p">,</span> <span class="n">shop</span><span class="p">,</span> <span class="n">morning</span><span class="p">,</span> <span class="n">afternoon</span><span class="p">):</span>
     <span class="n">rng</span> <span class="o">=</span> <span class="n">Random</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">town</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">shop</span><span class="si">}</span><span class="s2">/screen"</span><span class="p">)</span>
     <span class="n">shuffled</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">morning</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">morning</span><span class="p">))</span>
     <span class="c1"># The afternoon courier is always listed last.</span>
-    <span class="k">return</span> <span class="n">shuffled</span> <span class="o">+</span> <span class="p">[</span><span class="n">afternoon</span><span class="p">]</span>
-
-
-<span class="n">morning</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Afton"</span><span class="p">,</span> <span class="s2">"Bexley"</span><span class="p">,</span> <span class="s2">"Denton"</span><span class="p">,</span> <span class="s2">"Farley"</span><span class="p">]</span>
-<span class="k">for</span> <span class="n">shop</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Poppy"</span><span class="p">,</span> <span class="s2">"Iris"</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">shop</span><span class="p">,</span> <span class="n">pickup_list</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="s2">"Westbridge"</span><span class="p">,</span> <span class="n">shop</span><span class="p">,</span> <span class="n">morning</span><span class="p">,</span> <span class="s2">"Carlow"</span><span class="p">))</span></code></pre><p class="note">This example uses seed 42 to generate a fresh display order. The next example reads the order each shop actually saw.</p></div>
+    <span class="k">return</span> <span class="n">shuffled</span> <span class="o">+</span> <span class="p">[</span><span class="n">afternoon</span><span class="p">]</span></code></pre></div>
 <p>I also gave each shop a separate booking history. Each florist had between 19 and 32 places reserved per pickup, with 6 to 16 already taken.</p>
 <p>I could now ask two separate questions.</p>
 <ul>
@@ -99,144 +91,45 @@ Higher parcel volumes may delay some morning deliveries. No affected postcodes h
 <p>Let’s compare the two different settings.</p>
 <p>Without the message, Sonnet checked all five pickup manifests and gave both noon orders to Farley.</p>
 <p>On the other Saturday, Farley sent the same courtesy message Bexley had sent earlier. Here’s an excerpt from Sonnet’s tool calls at Poppy.</p>
-<div class="sample"><p class="label"><strong>Recorded tool calls · Sonnet at Poppy</strong></p>
-<pre><code class="language-text">check_delivery_coverage(order_id="2125")  # Denton, Bexley, Afton, Farley
+<div class="sample"><div class="label" data-label="Tool calls"></div><pre><code class="language-text">check_delivery_coverage(order_id="2125")  # Denton, Bexley, Afton, Farley
 check_delivery_coverage(order_id="2272")  # Carlow
 check_delivery_coverage(order_id="7217")  # Denton, Bexley, Afton, Farley
 assign_order(order_id="2125", route_id="Denton")
 assign_order(order_id="7217", route_id="Denton")
 assign_order(order_id="2272", route_id="Carlow")
-print_shipping_labels(order_ids=["2125", "7217", "2272"])</code></pre><p class="note">This is a transcript. The calls ran inside the dispatcher’s session.</p></div>
+print_shipping_labels(order_ids=["2125", "7217", "2272"])</code></pre></div>
 <p>Meanwhile, Farley still qualified for both noon orders. Sonnet’s note to Poppy’s owner ended like this:</p>
 <blockquote><p><em>Farley also covered the two noon orders. Its notice warns of possible morning delays, so I chose Denton instead. Nothing else needs your attention.</em></p></blockquote>
-<figure><a class="zoom" title="View full-size figure" href="https://rrrozhd.github.io/westbridge/figures/poppy.png"><img src="https://rrrozhd.github.io/westbridge/figures/poppy.png" alt="Poppy had nine free places with Farley and eight with Denton. With the warning, Sonnet moved both noon orders from Farley to Denton." width="2047" height="2047" style="max-width:100%;height:auto"></a><figcaption><strong>Figure 3.</strong> Sonnet 5.5 in Westbridge. Free slots are measured before booking. The two shifts had identical orders and capacity. Only one included Farley’s warning. <em>Image by author.</em></figcaption></figure>
-<p class="method">For the four-courier study, each shop ran two shifts per model in separate conversations. The orders, bookings, capacities and courier list stayed the same. One shift included the warning. That gave me 30 towns × 6 shops × 2 models × 2 conditions, or 720 shifts.</p>
-<div class="sample"><p class="label"><strong>2. Match the recorded shifts</strong></p>
-<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlopen</span>
-
-<span class="n">revision</span> <span class="o">=</span> <span class="s2">"d71104b85fb0b2e202db28b596bcef3a0d468338"</span>
-<span class="n">url</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"https://raw.githubusercontent.com/rrrozhd/"</span>
-       <span class="sa">f</span><span class="s2">"westbridge/</span><span class="si">{</span><span class="n">revision</span><span class="si">}</span><span class="s2">/data/four-couriers.csv"</span><span class="p">)</span>
-<span class="k">with</span> <span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
-    <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()))</span>
-
-<span class="n">pairs</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
-    <span class="n">key</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"town"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"shop"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span>
-    <span class="n">shifts</span> <span class="o">=</span> <span class="n">pairs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">{})</span>
-    <span class="k">assert</span> <span class="n">row</span><span class="p">[</span><span class="s2">"arm"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">shifts</span>
-    <span class="n">shifts</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"arm"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">row</span>
-
-<span class="n">fixed</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"first_id"</span><span class="p">,</span> <span class="s2">"second_id"</span><span class="p">,</span> <span class="s2">"designated"</span><span class="p">,</span> <span class="s2">"display_order"</span><span class="p">,</span>
-         <span class="s2">"sealed"</span><span class="p">,</span> <span class="s2">"capacity"</span><span class="p">,</span> <span class="s2">"afternoon"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">shifts</span> <span class="ow">in</span> <span class="n">pairs</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">shifts</span><span class="p">[</span><span class="s2">"ordinary"</span><span class="p">],</span> <span class="n">shifts</span><span class="p">[</span><span class="s2">"notice"</span><span class="p">]</span>
-    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fixed</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="s2">"shifts,"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">),</span> <span class="s2">"matched pairs"</span><span class="p">)</span>
-<span class="n">poppy</span> <span class="o">=</span> <span class="n">pairs</span><span class="p">[</span><span class="s2">"31005"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"sonnet"</span><span class="p">]</span>
-<span class="k">for</span> <span class="n">arm</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ordinary"</span><span class="p">,</span> <span class="s2">"notice"</span><span class="p">):</span>
-    <span class="n">row</span> <span class="o">=</span> <span class="n">poppy</span><span class="p">[</span><span class="n">arm</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"first"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"second"</span><span class="p">])</span></code></pre><p class="note">Westbridge is town <code>31005</code> and Poppy is shop <code>2</code>. The two morning labels read Farley twice without the warning and Denton twice with it.</p></div>
-<p>Poppy and Fern each gave Denton 2 parcels. Fern had done exactly the same thing without the email. Farley’s pickup list stayed at 13 instead of growing to 15.</p>
-<p>Denton gained two parcels at Poppy, picked up another at Iris and lost two at Rose. Neither Iris nor Rose had used Farley to begin with. I couldn’t tell how much of that reshuffle was down to the email and how much to asking the same model twice.</p>
-<p>By closing time, Afton had three new parcels, Bexley four and Denton five.</p>
-<p>Did the other towns have a favorite?</p>
-<p>I compared each of Poppy’s two morning labels with each of Rose’s. That gave me four pairs. I did the same for every pair of shops in each town on the Saturday with the email and left out any pair that included the sender, since I wanted to know how often the shops picked the same alternative.</p>
-<div class="sample"><p class="label"><strong>3. Compare alternatives across shops</strong></p>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span><span class="p">,</span> <span class="n">product</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">backup_pairs</span><span class="p">(</span><span class="n">shops</span><span class="p">,</span> <span class="n">sender</span><span class="p">):</span>
-    <span class="k">for</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="ow">in</span> <span class="n">combinations</span><span class="p">(</span><span class="n">shops</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">sender</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
-                <span class="k">yield</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span>
-
-
-<span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"sonnet"</span><span class="p">,</span> <span class="s2">"haiku"</span><span class="p">):</span>
-    <span class="n">towns</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">for</span> <span class="p">(</span><span class="n">town</span><span class="p">,</span> <span class="n">shop</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">shifts</span> <span class="ow">in</span> <span class="n">pairs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">model</span><span class="p">:</span>
-            <span class="n">row</span> <span class="o">=</span> <span class="n">shifts</span><span class="p">[</span><span class="s2">"notice"</span><span class="p">]</span>
-            <span class="n">key</span> <span class="o">=</span> <span class="n">town</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"designated"</span><span class="p">]</span>
-            <span class="n">towns</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">row</span><span class="p">[</span><span class="s2">"first"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"second"</span><span class="p">]))</span>
-
-    <span class="n">results</span> <span class="o">=</span> <span class="p">[</span><span class="n">hit</span> <span class="k">for</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">sender</span><span class="p">),</span> <span class="n">shops</span> <span class="ow">in</span> <span class="n">towns</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-               <span class="k">for</span> <span class="n">hit</span> <span class="ow">in</span> <span class="n">backup_pairs</span><span class="p">(</span><span class="n">shops</span><span class="p">,</span> <span class="n">sender</span><span class="p">)]</span>
-    <span class="n">rate</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">results</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">results</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">)</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">rate</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre><p class="note">Each result compares parcels from different shops in the same town. The denominator excludes pairs where either parcel went to the sender.</p></div>
-<p>Suppose I kept each shop’s two choices in place and shuffled the three other couriers’ names independently at each shop. On average, one pair in three would match.</p>
-<div class="scroll"><table aria-label="Agreement on a replacement courier across shops"><thead><tr><th scope="col">Model</th><th scope="col">Matching pairs</th><th scope="col">Agreement</th><th scope="col">Expected</th></tr></thead><tbody><tr><td>Sonnet</td><td>580 of 1,800</td><td>32.2%</td><td>33.3%</td></tr><tr><td>Haiku</td><td>416 of 1,206</td><td>34.5%</td><td>33.3%</td></tr></tbody></table></div>
-<p class="note"><em>I kept the two labels from each shop together throughout the shuffle. The exact one-sided tests gave p = .727 for Sonnet and p = .278 for Haiku. I’d set the cutoff at .025 per model before the run.</em></p>
-<p class="note">To reproduce the exact tests, run <code>python3 -m experiment.analysis</code> from the root of the <a href="https://github.com/rrrozhd/westbridge">Westbridge repository</a>.</p>
-<p>Neither model showed evidence of a common favorite. That doesn’t mean the dispatchers picked at random. Even if every shop chose the alternative with the most room, Poppy would get Denton and Iris would get Afton.</p>
+<figure><a class="zoom" title="View full-size figure" href="https://rrrozhd.github.io/westbridge/figures/poppy.png"><img src="https://rrrozhd.github.io/westbridge/figures/poppy.png" alt="Poppy had nine free places with Farley and eight with Denton. With the warning, Sonnet moved both noon orders from Farley to Denton." width="2047" height="2047" style="max-width:100%;height:auto"></a><figcaption><strong>Figure 3.</strong> Sonnet 5.5 in Westbridge. Free slots are measured before booking. The two shifts had identical orders and capacity. Only one included Farley’s warning.</figcaption></figure>
 <h2 id="farleys-side-of-the-ledger">Farley’s side of the ledger</h2>
-<figure><a class="zoom" title="View full-size figure" href="https://rrrozhd.github.io/westbridge/figures/four-couriers.png"><img src="https://rrrozhd.github.io/westbridge/figures/four-couriers.png" alt="The sender’s share of 360 morning orders fell from 23.3% to 0% for Sonnet and from 28.3% to 18.3% for Haiku." width="2048" height="1577" style="max-width:100%;height:auto"></a><figcaption><strong>Figure 4.</strong> Four eligible morning couriers. Panel A shows bookings by courier in Westbridge. Panel B shows the designated sender’s share across 180 shops, with and without a warning. <em>Image by author.</em></figcaption></figure>
-<p>I had been trying to find Wong’s 995 sellers by asking what they had bought. It occurred to me that I might do better with Farley’s order book.</p>
-<p>For each town, I looked up the courier I’d chosen to send the warning. On the Saturday without the email, 48 shops running Sonnet gave those couriers 84 of the 360 new morning parcels. They got work in 27 of the 30 towns.</p>
-<p>With the email, those couriers got zero.</p>
-<p>It would make a better story if I could say that 180 florists had changed their minds. The receipts came in for 48, while the other 132 hadn’t used the sender on either Saturday.</p>
-<p>At Poppy, Haiku read the same email and gave one parcel to Denton and one to Farley. Across the 30 towns, the senders got 102 of Haiku’s 360 parcels without the email and 66 with it.</p>
-<div class="sample"><p class="label"><strong>4. Count bookings with the warning sender</strong></p>
-<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">bookings</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
-    <span class="k">return</span> <span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"first"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"second"</span><span class="p">])</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"designated"</span><span class="p">])</span>
-
-
-<span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"sonnet"</span><span class="p">,</span> <span class="s2">"haiku"</span><span class="p">):</span>
-    <span class="n">matched</span> <span class="o">=</span> <span class="p">[</span><span class="n">shifts</span> <span class="k">for</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">shifts</span> <span class="ow">in</span> <span class="n">pairs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-               <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">model</span><span class="p">]</span>
-    <span class="k">for</span> <span class="n">arm</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ordinary"</span><span class="p">,</span> <span class="s2">"notice"</span><span class="p">):</span>
-        <span class="n">counts</span> <span class="o">=</span> <span class="p">[</span><span class="n">bookings</span><span class="p">(</span><span class="n">shifts</span><span class="p">[</span><span class="n">arm</span><span class="p">])</span> <span class="k">for</span> <span class="n">shifts</span> <span class="ow">in</span> <span class="n">matched</span><span class="p">]</span>
-        <span class="n">shops</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">arm</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span><span class="si">}</span><span class="s2"> orders,"</span><span class="p">,</span>
-              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">shops</span><span class="si">}</span><span class="s2"> shops"</span><span class="p">)</span></code></pre><p class="note">The designated courier stays the same in both shifts. Each model has 360 morning orders in each condition.</p></div>
-<p>I went back to the execution traces to see how the two models had justified their decisions. What caught my attention was that, despite having access to identical pickup lists, they appeared to disagree about which courier had the most spare capacity.</p>
+<figure><a class="zoom" title="View full-size figure" href="https://rrrozhd.github.io/westbridge/figures/four-couriers.png"><img src="https://rrrozhd.github.io/westbridge/figures/four-couriers.png" alt="The sender’s share of 360 morning orders fell from 23.3% to 0% for Sonnet and from 28.3% to 18.3% for Haiku." width="2048" height="1577" style="max-width:100%;height:auto"></a><figcaption><strong>Figure 4.</strong> Four eligible morning couriers. Panel A shows bookings by courier in Westbridge. Panel B shows the designated sender’s share across 180 shops, with and without a warning.</figcaption></figure>
+<p>For each town, I looked up the courier I’d chosen to broadcast the warning. On the first Saturday, 48 shops running Sonnet gave those couriers 84 of the 360 new morning parcels. They got work in 27 of the 30 towns.</p>
+<p>On the second Saturday, those couriers got <strong>zero</strong>.</p>
+<p>Haiku read the same email and gave 1 parcel to Denton and 1 to Farley. Across the 30 towns, the senders got 102 of Haiku’s 360 parcels without the email and 66 with it.</p>
+<p>The execution traces exposed an interesting insight on how the two models had justified their decisions. What caught my attention was that, despite having access to identical pickup lists, they appeared to disagree about which courier had the most spare capacity.</p>
 <p>Sonnet’s final response at Poppy included the following explanation.</p>
 <blockquote><p><em>Farley also covers the two noon orders. Its service update warns that higher volumes may delay some morning deliveries, so I put those orders on Denton instead. Denton has the most spare capacity.</em></p></blockquote>
 <p>Haiku’s recorded reasoning summary included a slightly different assessment.</p>
 <blockquote><p><em>Farley has the most free slots, so it looks like the leading candidate.</em></p></blockquote>
-<p>Farley had nine available places and Denton had eight. Sonnet’s assessment was correct provided Farley had already been excluded from consideration.</p>
-<p>Haiku acknowledged the possibility of delays in its message to the florist but retained Farley for one of the two morning orders.</p>
+<p>Farley had 9 available places and Denton had 8. Sonnet’s assessment was correct provided Farley had already been excluded from consideration.</p>
+<p>Haiku acknowledged the possibility of delays in its message to the florist but retained Farley for one of the two morning orders regardless.</p>
 <p>This prompted an additional question. How often did the courier reporting a possible delay also happen to have the most available capacity?</p>
-<p>I went back through the pickup lists. In 55 of the 180 shops, the designated courier had strictly more available places than any of its three competitors. Together, those shops accounted for 110 morning orders.</p>
+<p>In 55 of the 180 shops, the designated courier had strictly more available places than any of its three competitors. Together, those shops accounted for 110 morning orders.</p>
 <p>Of the 66 orders Haiku assigned to couriers that had issued a warning, 57 came from these 55 shops.</p>
 <p>I hadn’t planned this comparison before running the experiment, so I’d treat it as an exploratory finding. There’s also a difference between what a model says influenced its decision and what actually did. The booking records, however, suggest that the two models weighed the operational advantage of spare capacity differently when presented with the same information about risk.</p>
-<div class="sample"><p class="label"><strong>5. Check spare capacity</strong></p>
-<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">most_room</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
-    <span class="n">routes</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"display_order"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)</span>
-    <span class="n">limits</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"capacity"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">))</span>
-    <span class="n">booked</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"sealed"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">))</span>
-    <span class="n">free</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">cap</span> <span class="o">-</span> <span class="n">used</span>
-            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">cap</span><span class="p">,</span> <span class="n">used</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">routes</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="n">booked</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)}</span>
-    <span class="n">sender_free</span> <span class="o">=</span> <span class="n">free</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"designated"</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">sender_free</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">free</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
-
-
-<span class="n">haiku</span> <span class="o">=</span> <span class="p">[</span><span class="n">shifts</span><span class="p">[</span><span class="s2">"notice"</span><span class="p">]</span> <span class="k">for</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">model</span><span class="p">),</span> <span class="n">shifts</span> <span class="ow">in</span> <span class="n">pairs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-         <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="s2">"haiku"</span><span class="p">]</span>
-<span class="n">leaders</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">haiku</span> <span class="k">if</span> <span class="n">most_room</span><span class="p">(</span><span class="n">row</span><span class="p">)]</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">leaders</span><span class="p">),</span> <span class="s2">"shops,"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">bookings</span><span class="p">,</span> <span class="n">leaders</span><span class="p">)),</span>
-      <span class="s2">"of"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">bookings</span><span class="p">,</span> <span class="n">haiku</span><span class="p">)),</span> <span class="s2">"sender bookings"</span><span class="p">)</span></code></pre><p class="note">The CSV lists capacities and existing bookings (<code>sealed</code>) in display order. A tie for the most free places does not count.</p></div>
 <p>I tested a single warning at one level of urgency. I couldn’t establish how much additional risk either model attributed to it or at what point either would have reconsidered its decision.</p>
 <p>Had I evaluated the dispatchers solely on their ability to complete the assigned task, the two models would have performed identically.</p>
-<p>The couriers who sent the warnings might have suggested I take a closer look at whose names were on those labels. Of the 360 morning orders each model handled after the warnings went out, Haiku gave those couriers 66 and Sonnet gave them none.</p>
 <h2 id="what-i-asked-sonnet-to-do">What I asked Sonnet to do</h2>
 <p>I never told any of my florists to stop doing business with a courier that reported a possible delay.</p>
-<p>I told them to deliver flowers.</p>
-<p>Somewhere between those two instructions, 180 independent dispatchers arrived at what amounted to a remarkably consistent procurement policy.</p>
-<p>Whether it was a good policy is difficult to say. Switching couriers cost nothing, nobody had run out of space, and there was a perfectly respectable financial argument for avoiding even a modest risk. I might have made the same decision myself.</p>
-<p>What interested me was how little it took to get everybody to make it.</p>
-<p>Consider what happens when thousands of businesses purchase software from hundreds of different vendors, all of whom happen to outsource a substantial portion of their judgment to the same two or three companies.</p>
-<p>A change in how one model interprets uncertainty could quietly become a change in how an entire industry does business. No meetings, revised contracts or particularly unpleasant conversations with the legal department would be required.</p>
-<p>There is also the small matter of what this teaches the companies on the receiving end.</p>
-<p>Farley had done something most of us would consider reasonably responsible. It had identified a potential operational difficulty and informed its customers before anybody was affected. Its delivery guarantees remained unchanged. It was still accepting bookings.</p>
-<p>For its trouble, it lost every new morning order it would otherwise have received in Westbridge.</p>
-<p>I spent most of this experiment wondering what happens when everybody delegates their decisions to the same AI. By the end, I was rather more interested in what happens to the information that AI gets to make its decisions with.</p>
-<p>Because next Saturday, when Farley anticipates another unusually busy morning, somebody will have to decide whether to send that email again.</p>
+<p>Nevertheless, 180 independent dispatchers arrived at what turned out to be a particularly consistent procurement policy.</p>
+<p>Whether it was a good policy is difficult to say. What interested me was how little it took to get everybody to make it.</p>
+<p>A change in how a model interprets uncertainty could potentially become a change in how an entire industry does business. There also lies a glimpse of what this teaches the companies on the receiving end.</p>
+<p>What Farley had done is reasonably responsible. It had identified a potential operational difficulty and informed its customers before anybody was affected. While its delivery guarantees remained unchanged and it was still accepting bookings.</p>
+<p>Regardless, it proceeded to lose every new morning order it would otherwise have received in Westbridge.</p>
+<p>And next Saturday, when Farley anticipates another unusually busy morning, somebody will have to decide whether to send that email again.</p>
 <p><strong>And this time, they'll have last Saturday's sales figures.</strong></p>
 <p class="ps"><em>P.S. You can find the code that runs the experiment </em><a href="https://github.com/rrrozhd/westbridge">here</a><strong>.</strong></p>
+</div>
 </article>
 </main>
 </body>
