@@ -1,0 +1,86 @@
+:root {
+  --ink: #162c37;
+  --link: #075f70;
+  --muted: #465e69;
+  --line: #ccd9dd;
+  --plain: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box }
+body {
+  color: var(--ink);
+  background: #fff;
+  margin: 0;
+  font: 1.22rem/1.62 Georgia, "Times New Roman", serif;
+}
+main { width: min(100% - 2.5rem, 44rem); margin: clamp(2.1rem,6vw,5rem) auto 5rem }
+a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px }
+a:hover { color: #9d3b15 }
+:focus-visible { outline: 3px solid #bc4c18; outline-offset: 3px }
+header { margin-bottom: 2rem }
+h1, h2, h3 { text-wrap: balance; line-height: 1.13; letter-spacing: -.023em; color: #112b3a }
+h1 { font-size: clamp(2.3rem,6vw,3.65rem); margin: 0; line-height: 1.04 }
+h2 { font-size: clamp(1.75rem,4vw,2.28rem); margin: 2.8rem 0 1rem }
+h3 { font-size: 1.55rem; margin: 2rem 0 .8rem }
+.subtitle { font: 1.3rem/1.42 var(--plain); color: var(--muted); margin: 1.15rem 0 }
+.byline { font: .94rem/1.5 var(--plain); display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding: .35rem 0 1.15rem; color: var(--muted) }
+.byline a { font-weight: 600; text-decoration: none }
+.byline a:hover { text-decoration: underline }
+.feed { margin-left: auto; font-size: .86rem; letter-spacing: .04em }
+p,ul { margin: 0 0 1.05em }
+ul { padding-left: 1.35em }
+li { margin: .32em 0 }
+li::marker { color: var(--link) }
+blockquote { margin: 1.4em 0; padding-left: 1.2em; border-left: 2px solid #49858c; color: #274956 }
+.guide, .note, .ps, figcaption { font: .98rem/1.55 var(--plain); color: var(--muted) }
+.guide, .ps { margin: 1.8rem 0; border-top: 1px solid var(--line); padding-top: 1rem }
+.guide strong { color: var(--ink) }
+figure, .sample { margin: 2.25rem min(0px, max(-3.5rem, 23.25rem - 50vw)) }
+figure img { display: block; width: 100% }
+figcaption { max-width: 44rem; margin: .9rem auto 0; font-size: .92rem }
+figcaption strong { color: var(--ink) }
+.scroll { overflow-x: auto; margin: 1.6rem 0 }
+table { width: 100%; border-collapse: collapse; font: .96rem/1.4 var(--plain); font-variant-numeric: tabular-nums }
+th,td { border-bottom: 1px solid var(--line); padding: .65em .45em; text-align: left; white-space: nowrap }
+th { background: #edf4f5; font-weight: 600 }
+pre,code { font-family: var(--mono); font-size: .92em; tab-size: 4 }
+pre { margin: 0; overflow: auto; padding: 1rem 1.18rem; line-height: 1.58; font-size: .93rem; background: #f4f7f8 }
+pre code { font-size: inherit; color: var(--ink) }
+p code { overflow-wrap: anywhere; color: #17485d }
+.message { margin: 1em 0; white-space: pre-wrap }
+.label { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0; background: #e7eef0; padding: .48rem 1.18rem; font: .94rem/1.42 var(--plain) }
+.label strong { font-weight: 600 }
+.sample .note { max-width: 44rem; margin: .8rem auto 0; font-size: .92rem }
+button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; color: var(--link); border: 1px solid #a4b9c1; background: white; padding: .44rem .68rem; border-radius: .32rem; font: 600 .86rem/1.2 var(--plain); cursor: pointer; flex-shrink: 0 }
+button:hover { border-color: var(--link) }
+button svg { width: 1em; height: 1em }
+.k,.kn,.kc,.ow { color: #76388e; font-weight: 600 }
+.nb,.nf,.nn { color: #005d8a }
+.s,.s1,.s2,.sa,.si { color: #146244 }
+.mi,.mf,.mh { color: #99410e }
+.c1 { color: #506772; font-style: italic }
+@media (max-width: 640px) {
+  body { font-size: 1.12rem; line-height: 1.56 }
+  .subtitle { font-size: 1.1rem }
+  .byline { font-size: .86rem; gap: .7rem }
+  .sample, .scroll { margin-inline: -.5rem }
+  .sample .note { padding-inline: .5rem }
+  .label { font-size: .85rem; padding: .4rem .8rem }
+  pre { font-size: .82rem; padding: .82rem }
+  button { min-height: 2.35rem }
+  table { font-size: .78rem }
+  th,td { white-space: normal; padding: .54em .32em }
+}
+@media print {
+  button,.feed { display: none }
+  main { margin: 0; width: auto }
+  body { font-size: 11pt }
+  figure,.sample,table,blockquote { margin-inline: 0; break-inside: avoid }
+  pre { white-space: pre-wrap; font-size: 8pt }
+  a { color: inherit }
+}
+.zoom { display: block; cursor: zoom-in }
+@media (max-width: 640px) {
+  .sample pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6 }
+  .sample pre code { display: block; padding-left: 1.5em; text-indent: -1.5em each-line }
+}
